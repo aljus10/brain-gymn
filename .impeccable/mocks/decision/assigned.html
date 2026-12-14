@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Botanical & Anatomical Field Plate — Superbrain Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Work+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #F6F7F2; color: #16201C; font-family: 'Atkinson Hyperlegible', sans-serif; }
+  .shell { display: grid; grid-template-columns: 264px 1fr; width: 1440px; height: 900px; }
+  .rail { background: #132A22; color: #E8F0EB; padding: 28px 20px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid #0C1C16; }
+  .brand { font-family: 'Work Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 12px; height: 12px; border-radius: 999px; background: #C4831D; box-shadow: 0 0 0 3px rgba(196,131,29,0.28); }
+  .sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8FB2A3; margin-top: 4px; letter-spacing: 0.08em; }
+  .nav { margin-top: 32px; display: flex; flex-direction: column; gap: 6px; }
+  .nav-sec { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #719787; margin: 16px 10px 6px; }
+  .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 8px; font-size: 14px; color: #CDE0D7; }
+  .nav-item.active { background: #1E4437; color: #FFFFFF; font-weight: 700; box-shadow: inset 3px 0 0 #C4831D; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.8; }
+  .animal { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px; }
+  .animal-k { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #C4831D; letter-spacing: 0.1em; }
+  .animal-v { font-family: 'Work Sans', sans-serif; font-weight: 700; font-size: 15px; margin-top: 4px; }
+  .main { padding: 30px 36px; display: flex; flex-direction: column; gap: 22px; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #D9DFD3; padding-bottom: 18px; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1F7A54; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  h1 { font-family: 'Work Sans', sans-serif; font-size: 32px; font-weight: 800; letter-spacing: -0.025em; margin-top: 4px; }
+  .metrics { display: flex; gap: 14px; }
+  .cell { background: #FFFFFF; border: 1px solid #D9DFD3; border-radius: 10px; padding: 10px 16px; min-width: 126px; }
+  .cell-l { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5C6F66; text-transform: uppercase; }
+  .cell-v { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; margin-top: 2px; color: #132A22; }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; flex: 1; min-height: 0; }
+  .card { background: #FFFFFF; border: 1px solid #D9DFD3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pill-row { display: flex; justify-content: space-between; align-items: center; }
+  .badge { background: #E7F3EC; color: #165B3E; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .time { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C6F66; }
+  .lesson-t { font-family: 'Work Sans', sans-serif; font-size: 24px; font-weight: 700; margin-top: 14px; }
+  .lesson-p { font-size: 15px; line-height: 1.55; color: #3D4E46; margin-top: 8px; }
+  .day-strip { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 18px; }
+  .dcell { height: 34px; border-radius: 6px; border: 1px solid #D9DFD3; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #5C6F66; background: #FAFBF8; }
+  .dcell.done { background: #1F7A54; border-color: #1F7A54; color: #FFF; }
+  .dcell.now { background: #C4831D; border-color: #C4831D; color: #FFF; }
+  .actions { display: flex; gap: 12px; margin-top: 18px; }
+  .btn-p { background: #132A22; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: 9px; border: none; }
+  .btn-s { background: #F1F4EC; color: #16201C; font-weight: 700; font-size: 14px; padding: 12px 18px; border-radius: 9px; border: 1px solid #D5DDD0; }
+  .plate { background: #162B23; color: #ECF3EE; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .plate-h { display: flex; justify-content: space-between; align-items: center; }
+  .plate-t { font-family: 'Work Sans', sans-serif; font-size: 18px; font-weight: 700; }
+  .plate-fig { flex: 1; display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; margin: 14px 0; }
+  .nodes { display: flex; flex-direction: column; gap: 8px; }
+  .node { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+  .node.active { background: rgba(196,131,29,0.2); border-color: #C4831D; }
+  .num { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #E2A94B; font-size: 12px; }
+  .habits { background: #FFFFFF; border: 1px solid #D9DFD3; border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .h-chips { display: flex; gap: 8px; }
+  .h-chip { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #EFF3EC; color: #364940; border: 1px solid #D5DDD0; }
+  .h-chip.on { background: #E3F3EB; color: #145B3D; border-color: #9DD4B9; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div>
+      <div class="brand"><span class="dot"></span> SUPERBRAIN</div>
+      <div class="sub">FIELD STUDIO · REFRESHER</div>
+      <div class="nav">
+        <div class="nav-sec">Core Spine</div>
+        <div class="nav-item active"><span>30-Day Refresher</span><span class="tag">D05/30</span></div>
+        <div class="nav-item"><span>10 Keys &amp; Brain Diet</span><span class="tag">6/10</span></div>
+        <div class="nav-item"><span>Brain Animal C.O.D.E.</span><span class="tag">OWL</span></div>
+        <div class="nav-sec">Story Mode</div>
+        <div class="nav-item"><span>Periodic Table Stories</span><span class="tag">118</span></div>
+        <div class="nav-item"><span>Multiplication Pegs</span><span class="tag">12x12</span></div>
+        <div class="nav-sec">Practice Gyms</div>
+        <div class="nav-item"><span>Body &amp; Sun Folders</span><span class="tag">10m</span></div>
+        <div class="nav-item"><span>Memory Palace Loci</span><span class="tag">15m</span></div>
+        <div class="nav-item"><span>Names (BE SUAVE)</span><span class="tag">08m</span></div>
+        <div class="nav-item"><span>Major Numbers Lab</span><span class="tag">10m</span></div>
+        <div class="nav-item"><span>Speed Reading 4-3-2-1</span><span class="tag">340w</span></div>
+      </div>
+    </div>
+    <div class="animal">
+      <div class="animal-k">BRAIN ANIMAL · WISE OWL</div>
+      <div class="animal-v">Structured Mnemonics + Spaced Recall</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div>
+        <div class="kicker">PART I · FUNDAMENTALS &amp; ANCHORS</div>
+        <h1>Day 05: Body Folders &amp; Top 10 Brain Foods</h1>
+      </div>
+      <div class="metrics">
+        <div class="cell"><div class="cell-l">Streak</div><div class="cell-v">05 DAYS</div></div>
+        <div class="cell"><div class="cell-l">Base WPM</div><div class="cell-v">340 WPM</div></div>
+        <div class="cell"><div class="cell-l">Due Reviews</div><div class="cell-v">14 CARDS</div></div>
+      </div>
+    </header>
+    <section class="grid">
+      <article class="card">
+        <div>
+          <div class="pill-row">
+            <span class="badge">ACTIVE REFRESHER · DAY 05</span>
+            <span class="time">12 MIN SESSION</span>
+          </div>
+          <div class="lesson-t">Anchor the 10 Brain Foods directly onto your body</div>
+          <p class="lesson-p">You never leave your body at home. Attach each neuro-nutrient—Avocados on top of your head, Blueberries bouncing off your nose, Broccoli sprouting from your mouth—using absurd motion and vivid scale.</p>
+          <div class="day-strip">
+            <div class="dcell done">01</div><div class="dcell done">02</div><div class="dcell done">03</div><div class="dcell done">04</div><div class="dcell now">05</div>
+            <div class="dcell">06</div><div class="dcell">07</div><div class="dcell">08</div><div class="dcell">09</div><div class="dcell">10</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-p">Launch Interactive Body Drill</button>
+          <button class="btn-s">Open Periodic Story Mode</button>
+        </div>
+      </article>
+      <article class="plate">
+        <div class="plate-h">
+          <div class="plate-t">Plate IV · Body Folder Stations</div>
+          <span class="tag" style="color:#E2A94B">10 ANCHORS</span>
+        </div>
+        <div class="plate-fig">
+          <svg viewBox="0 0 120 260" width="120" height="260" fill="none">
+            <circle cx="60" cy="34" r="22" stroke="#8FB2A3" stroke-width="2"/>
+            <path d="M32 74 C32 62, 88 62, 88 74 L96 150 L82 150 L78 242 L64 242 L60 172 L56 242 L42 242 L38 150 L24 150 Z" stroke="#8FB2A3" stroke-width="2"/>
+            <circle cx="60" cy="14" r="6" fill="#C4831D"/>
+            <circle cx="60" cy="34" r="5" fill="#2FA87B"/>
+            <circle cx="60" cy="48" r="5" fill="#2FA87B"/>
+            <circle cx="38" cy="78" r="5" fill="#719787"/>
+            <circle cx="60" cy="108" r="5" fill="#719787"/>
+            <circle cx="60" cy="150" r="5" fill="#719787"/>
+          </svg>
+          <div class="nodes">
+            <div class="node active"><span class="num">01</span><span>Top of Head — Giant smashed Avocado crown</span></div>
+            <div class="node"><span class="num">02</span><span>Nose — Blueberries launching out of nostrils</span></div>
+            <div class="node"><span class="num">03</span><span>Mouth — Giant green Broccoli tree chewing</span></div>
+            <div class="node"><span class="num">04</span><span>Ears — Dark Chocolate bars plugged in</span></div>
+            <div class="node"><span class="num">05</span><span>Throat — Cracked Eggs sliding down larynx</span></div>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="tag" style="color:#8FB2A3">M.O.M. · MOTIVATION + OBSERVATION + MECHANICS</span>
+          <span class="tag" style="color:#E2A94B">TEST RECALL →</span>
+        </div>
+      </article>
+    </section>
+    <footer class="habits">
+      <div class="kicker" style="color:#132A22">TODAY'S 10 KEYS CHECK-IN</div>
+      <div class="h-chips">
+        <span class="h-chip on">Brain Diet</span>
+        <span class="h-chip on">Kill ANTs</span>
+        <span class="h-chip on">Exercise</span>
+        <span class="h-chip on">Hydration</span>
+        <span class="h-chip">Clean Space</span>
+        <span class="h-chip on">New Learning</span>
+        <span class="h-chip">7.5h Sleep</span>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

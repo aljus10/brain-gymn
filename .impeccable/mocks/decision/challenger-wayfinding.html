@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wayfinding Mind-Path Studio — Superbrain Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #F9FAFB; color: #111317; font-family: 'Figtree', sans-serif; }
+  .shell { display: grid; grid-template-columns: 248px 1fr; width: 1440px; height: 900px; }
+  .rail { background: #141518; color: #E5E7EB; padding: 26px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .sq { width: 28px; height: 28px; border-radius: 6px; background: #F5C518; color: #111317; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+  .nav { margin-top: 26px; display: flex; flex-direction: column; gap: 4px; }
+  .nh { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8B919E; letter-spacing: 0.1em; margin: 14px 10px 4px; }
+  .ni { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 6px; font-size: 14px; color: #D1D5DB; font-weight: 600; }
+  .ni.active { background: #F5C518; color: #111317; font-weight: 800; }
+  .main { display: flex; flex-direction: column; overflow: hidden; }
+  .band { background: #F5C518; color: #111317; padding: 20px 34px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #111317; }
+  .band-l { display: flex; align-items: center; gap: 22px; }
+  .gate { background: #111317; color: #F5C518; font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700; padding: 8px 16px; border-radius: 8px; }
+  .bt { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .bs { font-size: 14px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+  .arrow-cta { background: #111317; color: #FFF; padding: 13px 22px; border-radius: 8px; font-weight: 800; font-size: 15px; border: none; }
+  .body { padding: 28px 34px; display: flex; flex-direction: column; gap: 20px; flex: 1; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { background: #FFF; border: 1.5px solid #E2E5EB; border-radius: 10px; padding: 14px 18px; }
+  .kl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7280; }
+  .kv { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; flex: 1; }
+  .panel { background: #FFF; border: 1.5px solid #E2E5EB; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pt { font-size: 20px; font-weight: 800; }
+  .route { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .step { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 8px; background: #F3F4F6; font-weight: 600; font-size: 14px; }
+  .step.now { background: #111317; color: #FFF; }
+  .badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 4px; background: #15803D; color: #FFF; }
+  .badge.y { background: #F5C518; color: #111317; }
+  .pacer { background: #141518; color: #F9FAFB; border-radius: 10px; padding: 18px; margin-top: 14px; }
+  .pline { font-size: 17px; line-height: 1.65; color: #9CA3AF; }
+  .pline strong { color: #F5C518; border-bottom: 2px solid #F5C518; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div>
+      <div class="logo"><span class="sq">→</span> SUPERBRAIN</div>
+      <div class="nav">
+        <div class="nh">ACTIVE ROUTE</div>
+        <div class="ni active"><span>30-Day Refresher</span><span>D05</span></div>
+        <div class="ni"><span>10 Keys Habits</span><span>6/10</span></div>
+        <div class="ni"><span>Brain C.O.D.E.</span><span>OWL</span></div>
+        <div class="nh">STORY MODE</div>
+        <div class="ni"><span>Periodic Table</span><span>118</span></div>
+        <div class="ni"><span>Multiplication</span><span>12x</span></div>
+        <div class="nh">DRILL GATES</div>
+        <div class="ni"><span>Body &amp; Sun Pegs</span><span>G01</span></div>
+        <div class="ni"><span>Chain Theater</span><span>G02</span></div>
+        <div class="ni"><span>Memory Palace</span><span>G03</span></div>
+        <div class="ni"><span>Names BE SUAVE</span><span>G04</span></div>
+        <div class="ni"><span>Major Numbers</span><span>G05</span></div>
+        <div class="ni"><span>Speed Reading</span><span>G06</span></div>
+      </div>
+    </div>
+    <div style="font-family:'JetBrains Mono';font-size:11px;color:#8B919E">NEXT REVIEW · 14 DUE</div>
+  </aside>
+  <main class="main">
+    <header class="band">
+      <div class="band-l">
+        <div class="gate">D05</div>
+        <div>
+          <div class="bt">Body Folders &amp; Top 10 Brain Foods →</div>
+          <div class="bs">Part I Fundamentals · 12 min guided session · Next up: Chain Linking (D06)</div>
+        </div>
+      </div>
+      <button class="arrow-cta">START DAY 05 →</button>
+    </header>
+    <div class="body">
+      <section class="strip">
+        <div class="kpi"><div class="kl">QUEST PROGRESS</div><div class="kv">05 / 30</div></div>
+        <div class="kpi"><div class="kl">DAILY STREAK</div><div class="kv">05 DAYS</div></div>
+        <div class="kpi"><div class="kl">SPEED READING</div><div class="kv">340 WPM</div></div>
+        <div class="kpi"><div class="kl">10 KEYS TODAY</div><div class="kv">06 / 10</div></div>
+      </section>
+      <section class="grid">
+        <article class="panel">
+          <div>
+            <div class="pt">Clockwise Mind-Path · Today's Sequence</div>
+            <div class="route">
+              <div class="step"><span>01 · Review Day 04 Spaced Repetition</span><span class="badge">DONE</span></div>
+              <div class="step now"><span>02 · Anchor 10 Brain Foods to Body Folders</span><span class="badge y">NOW · 8M</span></div>
+              <div class="step"><span>03 · Periodic Table Story Mode (H → Ne)</span><span class="badge" style="background:#374151">NEXT · 6M</span></div>
+              <div class="step"><span>04 · 4-3-2-1 Visual Pacer Drill</span><span class="badge" style="background:#374151">LATER · 4M</span></div>
+            </div>
+          </div>
+          <div style="font-family:'JetBrains Mono';font-size:12px;color:#6B7280">TOTAL TIME BUDGET: 18 MIN · LOCAL SAVE ACTIVE</div>
+        </article>
+        <article class="panel">
+          <div>
+            <div class="pt">Live Visual Pacer &amp; Recall Cue</div>
+            <div class="pacer">
+              <div style="font-family:'JetBrains Mono';font-size:11px;color:#F5C518;margin-bottom:8px">PACER · 340 WPM · NO REGRESSION</div>
+              <div class="pline">Most people do not have a retention problem; they have <strong>an attention problem.</strong> Combine vivid imagery with emotion to lock data into long-term memory.</div>
+            </div>
+          </div>
+          <div style="font-size:14px;color:#4B5563">Jump directly to any Story Campaign, Memory Palace, or Major System drill from the left gate rail.</div>
+        </article>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

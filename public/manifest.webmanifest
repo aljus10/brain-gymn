@@ -1,0 +1,70 @@
+{
+  "id": "/",
+  "name": "Memory Atlas — Superbrain Daily Studio",
+  "short_name": "Memory Atlas",
+  "description": "Personal 30-day Superbrain refresher, animated Story Mode campaigns, Memory Palaces, and Speed Reading gym. Offline-first and private.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#14243E",
+  "theme_color": "#14243E",
+  "categories": ["education", "productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's Refresher",
+      "short_name": "Refresher",
+      "description": "Continue your active 30-Day Superbrain Refresher lesson",
+      "url": "/?view=refresher",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Periodic Stories",
+      "short_name": "Periodic",
+      "description": "Practice animated Periodic Table chain stories",
+      "url": "/?view=story-periodic",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Memory Palace",
+      "short_name": "Palace",
+      "description": "Walk your clockwise Method of Loci stations",
+      "url": "/?view=memory-palace",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Speed Reading",
+      "short_name": "Pacer",
+      "description": "Train with the Visual Pacer and 4-3-2-1 speed drill",
+      "url": "/?view=speed-reading",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

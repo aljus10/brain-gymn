@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Acetate Tabbed Cognitive Manual — Superbrain Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Work+Sans:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #E05A2B; color: #1A1B1E; font-family: 'Source Sans 3', sans-serif; }
+  .shell { display: grid; grid-template-columns: 228px 1fr; width: 1440px; height: 900px; }
+  .tabs { background: #191A1D; padding: 20px 0 20px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { color: #FAF9F5; font-family: 'Work Sans', sans-serif; font-weight: 800; font-size: 18px; padding: 6px 14px 18px; border-bottom: 1px solid #2D2F36; }
+  .tab-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+  .tab { padding: 11px 14px; border-radius: 8px 0 0 8px; color: #FFF; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; align-items: center; opacity: 0.72; }
+  .tab.active { opacity: 1; margin-right: -2px; padding-left: 18px; box-shadow: -4px 0 0 #FFF inset; }
+  .t1 { background: #E05A2B; } .t2 { background: #D99B00; color: #1A1B1E; } .t3 { background: #1B8A5A; }
+  .t4 { background: #0E7C86; } .t5 { background: #2649B2; } .t6 { background: #6C3FB5; }
+  .t7 { background: #A44A2A; } .t8 { background: #334155; }
+  .board { background: #E05A2B; padding: 24px 30px; display: flex; flex-direction: column; gap: 18px; }
+  .board-head { display: flex; justify-content: space-between; align-items: flex-end; color: #FFF; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; opacity: 0.9; font-weight: 700; }
+  h1 { font-family: 'Work Sans', sans-serif; font-size: 32px; font-weight: 800; margin-top: 2px; }
+  .leaf { background: #FAF9F5; border-radius: 10px; padding: 24px 28px; box-shadow: 4px 6px 0 rgba(26,27,30,0.22); }
+  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; flex: 1; }
+  .holes { display: flex; gap: 8px; margin-bottom: 14px; }
+  .hole { width: 12px; height: 12px; border-radius: 999px; background: #E05A2B; box-shadow: inset 1px 1px 2px rgba(0,0,0,0.25); }
+  .lt { font-family: 'Work Sans', sans-serif; font-size: 22px; font-weight: 800; }
+  .lp { font-size: 15px; line-height: 1.55; color: #3A3D45; margin-top: 8px; }
+  .list { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #F0EFEA; border-radius: 6px; border-left: 4px solid #E05A2B; font-size: 14px; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .btn { background: #1A1B1E; color: #FAF9F5; border: none; border-radius: 7px; padding: 12px 20px; font-weight: 700; font-size: 14px; margin-top: 18px; }
+  .foot { background: #FAF9F5; border-radius: 10px; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; box-shadow: 4px 5px 0 rgba(26,27,30,0.18); }
+  .pill { background: #1A1B1E; color: #FFF; padding: 5px 11px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="tabs">
+    <div>
+      <div class="brand">SUPERBRAIN MANUAL</div>
+      <div class="tab-list">
+        <div class="tab t1 active"><span>01 · Fundamentals</span><span class="mono">D1–5</span></div>
+        <div class="tab t2"><span>02 · Lifestyle 10K</span><span class="mono">D6–9</span></div>
+        <div class="tab t3"><span>03 · Story Lists</span><span class="mono">D10–14</span></div>
+        <div class="tab t4"><span>04 · Names SUAVE</span><span class="mono">D15–18</span></div>
+        <div class="tab t5"><span>05 · Vocab &amp; Lang</span><span class="mono">D19–22</span></div>
+        <div class="tab t6"><span>06 · Loci Palaces</span><span class="mono">D23–26</span></div>
+        <div class="tab t7"><span>07 · Major Numbers</span><span class="mono">D27–28</span></div>
+        <div class="tab t8"><span>08 · Story Mode+</span><span class="mono">ALL</span></div>
+      </div>
+    </div>
+    <div class="mono" style="color:#9CA3AF;padding:12px">C.O.D.E. · OWL · 340 WPM</div>
+  </aside>
+  <main class="board">
+    <header class="board-head">
+      <div>
+        <div class="kicker">SECTION 01 · OXIDE ORANGE DIVIDER · REFRESHER DAY 05</div>
+        <h1>Body Folders, Sun List &amp; Chain Linking</h1>
+      </div>
+      <div class="mono" style="background:rgba(26,27,30,0.22);padding:8px 14px;border-radius:6px">STREAK 05D · 12 MIN BUDGET</div>
+    </header>
+    <section class="grid">
+      <article class="leaf" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="holes"><span class="hole"></span><span class="hole"></span><span class="hole"></span></div>
+          <div class="kicker" style="color:#E05A2B">LEAF 01 · DAILY REFRESHER</div>
+          <div class="lt">Turn Abstract Facts into Unforgettable Physical Anchors</div>
+          <p class="lp">Every Superbrain section pairs a 3-minute refresher sheet with a live drill leaf. Lock 10 brain foods onto your Body Folders, then jump straight into Periodic Table or Multiplication Story Mode.</p>
+          <div class="list">
+            <div class="row"><span>01 · F.A.S.T.E.R. Protocol Check</span><span class="mono">DONE</span></div>
+            <div class="row"><span>02 · Sun List 1–10 Visual Pegs</span><span class="mono">DONE</span></div>
+            <div class="row"><span>03 · Body Folders 10-Point Anchor</span><span class="mono">ACTIVE · 12M</span></div>
+            <div class="row"><span>04 · Periodic Table Story Chapter 1</span><span class="mono">READY · 10M</span></div>
+          </div>
+        </div>
+        <div><button class="btn">Open Active Drill Leaf →</button></div>
+      </article>
+      <article class="leaf" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="holes"><span class="hole"></span><span class="hole"></span></div>
+          <div class="kicker" style="color:#0E7C86">LEAF 02 · STORY MODE SPECIMEN</div>
+          <div class="lt">Multiplication 7 × 8 = 56</div>
+          <p class="lp">Using visual peg characters: <strong>7 (Boomerang)</strong> slices an <strong>8 (Snowman)</strong> in half, launching <strong>56 (a Leash tied to a Giant Shoe — Major Code 5=L, 6=Sh)</strong> across the frozen pond.</p>
+          <div class="list">
+            <div class="row" style="border-color:#0E7C86"><span>Cue: 7 × 8</span><span class="mono">STEP 1/3</span></div>
+            <div class="row" style="border-color:#2649B2"><span>Story Hook: Boomerang + Snowman</span><span class="mono">STEP 2/3</span></div>
+            <div class="row" style="border-color:#1B8A5A"><span>Phonetic Lock: 56 = LeaSh</span><span class="mono">VERIFIED</span></div>
+          </div>
+        </div>
+        <div class="mono" style="color:#525866">SWITCH TAB FOR MEMORY PALACE · SPEED READING · NAMES</div>
+      </article>
+    </section>
+    <footer class="foot">
+      <div style="font-weight:700">10 Keys Daily Energy Log — 6 / 10 Checked Today</div>
+      <div style="display:flex;gap:8px"><span class="pill">AVOCADO</span><span class="pill">BLUEBERRIES</span><span class="pill">KILL ANTS</span><span class="pill">SLEEP</span></div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

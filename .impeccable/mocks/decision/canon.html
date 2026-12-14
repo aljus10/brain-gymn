@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Category Standard — Superbrain Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #F8FAFC; color: #0F172A; font-family: 'Inter', sans-serif; }
+  .shell { display: grid; grid-template-columns: 248px 1fr; width: 1440px; height: 900px; }
+  .side { background: #FFFFFF; border-right: 1px solid #E2E8F0; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; }
+  .brand { font-weight: 700; font-size: 18px; color: #4F46E5; padding: 0 10px; }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .ni { padding: 10px 12px; border-radius: 8px; font-size: 14px; color: #475569; font-weight: 500; }
+  .ni.active { background: #EEF2FF; color: #4F46E5; font-weight: 600; }
+  .main { padding: 30px 36px; display: flex; flex-direction: column; gap: 22px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 26px; font-weight: 700; }
+  .sub { color: #64748B; font-size: 14px; margin-top: 4px; }
+  .btn { background: #4F46E5; color: #FFF; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { background: #FFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; }
+  .sl { font-size: 12px; color: #64748B; font-weight: 500; }
+  .sv { font-size: 24px; font-weight: 700; margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; flex: 1; }
+  .h2 { font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+  .row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; }
+  .pill { background: #ECFDF5; color: #059669; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">Superbrain App</div>
+    <div class="nav">
+      <div class="ni active">30-Day Refresher</div>
+      <div class="ni">Story Mode</div>
+      <div class="ni">Memory Palace</div>
+      <div class="ni">Body &amp; Sun Lists</div>
+      <div class="ni">Names &amp; Faces</div>
+      <div class="ni">Major Numbers</div>
+      <div class="ni">Speed Reading</div>
+      <div class="ni">10 Keys Habits</div>
+      <div class="ni">Brain Animal C.O.D.E.</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><h1>Welcome back — Day 5 of 30</h1><p class="sub">Part 1: Body Folders &amp; Top 10 Brain Foods</p></div>
+      <button class="btn">Continue Lesson</button>
+    </header>
+    <section class="stats">
+      <div class="card"><div class="sl">Refresher Progress</div><div class="sv">5 / 30</div></div>
+      <div class="card"><div class="sl">Current Streak</div><div class="sv">5 days</div></div>
+      <div class="card"><div class="sl">Reading Speed</div><div class="sv">340 WPM</div></div>
+      <div class="card"><div class="sl">10 Keys Today</div><div class="sv">6 / 10</div></div>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <div class="h2">Today's Curriculum</div>
+        <div class="row"><span>Day 01 — M.O.M. &amp; F.A.S.T.E.R.</span><span class="pill">Completed</span></div>
+        <div class="row"><span>Day 02 — 7 Lies of Learning</span><span class="pill">Completed</span></div>
+        <div class="row"><span>Day 03 — 10 Keys to a Superbrain</span><span class="pill">Completed</span></div>
+        <div class="row"><span>Day 04 — Spaced Repetition</span><span class="pill">Completed</span></div>
+        <div class="row"><span>Day 05 — Body Folders &amp; Brain Diet</span><span class="pill" style="background:#EEF2FF;color:#4F46E5">In Progress</span></div>
+      </div>
+      <div class="card">
+        <div class="h2">Quick Practice Gyms</div>
+        <div class="row"><span>Periodic Table Story Mode</span><span>118 items</span></div>
+        <div class="row"><span>Multiplication Peg Stories</span><span>12 × 12</span></div>
+        <div class="row"><span>Memory Palace Builder</span><span>3 palaces</span></div>
+        <div class="row"><span>Speed Reading 4-3-2-1</span><span>340 WPM</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

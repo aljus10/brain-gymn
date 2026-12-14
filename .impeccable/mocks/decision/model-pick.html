@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Architectural Memory Atlas — Superbrain Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #F3F5F8; color: #131C2B; font-family: 'Public Sans', sans-serif; }
+  .shell { display: grid; grid-template-columns: 260px 1fr; width: 1440px; height: 900px; }
+  .rail { background: #14243E; color: #E4ECF7; padding: 26px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.02em; }
+  .coord { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DA2D9; margin-top: 4px; }
+  .nav { margin-top: 28px; display: flex; flex-direction: column; gap: 6px; }
+  .nav-h { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6F8BB5; letter-spacing: 0.12em; margin: 14px 10px 4px; text-transform: uppercase; }
+  .ni { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 6px; font-size: 14px; color: #C7D7EE; }
+  .ni.active { background: #1D5FD6; color: #FFF; font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .main { padding: 28px 34px; display: flex; flex-direction: column; gap: 20px; background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 24px 24px; }
+  .head { display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1px solid #D3DCE8; border-radius: 10px; padding: 18px 24px; }
+  h1 { font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1D5FD6; font-weight: 700; letter-spacing: 0.1em; }
+  .stats { display: flex; gap: 18px; }
+  .stat { border-left: 2px solid #D3DCE8; padding-left: 16px; }
+  .sv { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; }
+  .sl { font-size: 11px; color: #596980; text-transform: uppercase; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+  .sheet { background: #FFFFFF; border: 1px solid #C8D4E4; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .blueprint { background: #10203A; color: #E8F1FF; border: 1px solid #26416E; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; background-image: linear-gradient(rgba(125,162,217,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(125,162,217,0.09) 1px, transparent 1px); background-size: 28px 28px; }
+  .title { font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 700; margin-top: 10px; }
+  .desc { font-size: 14px; color: #475569; line-height: 1.55; margin-top: 8px; }
+  .chain { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .link { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; background: #F8FAFC; border: 1px solid #DCE4F0; }
+  .pin { width: 26px; height: 26px; border-radius: 6px; background: #D94826; color: #FFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+  .btn1 { background: #1D5FD6; color: #FFF; border: none; border-radius: 7px; padding: 11px 18px; font-weight: 700; font-size: 14px; }
+  .btn2 { background: #F1F5F9; color: #131C2B; border: 1px solid #CBD5E1; border-radius: 7px; padding: 11px 16px; font-weight: 700; font-size: 14px; }
+  .rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; flex: 1; }
+  .room { border: 1.5px dashed #4E76B8; border-radius: 8px; padding: 12px; background: rgba(29,95,214,0.12); display: flex; flex-direction: column; justify-content: space-between; }
+  .room.hot { border-style: solid; border-color: #D94826; background: rgba(217,72,38,0.16); }
+  .rnum { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #90B8F8; font-weight: 700; }
+  .rname { font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 700; margin-top: 4px; }
+  .rhook { font-size: 12px; color: #CBD8ED; margin-top: 6px; }
+  .bar { background: #FFFFFF; border: 1px solid #D3DCE8; border-radius: 10px; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; }
+  .days { display: flex; gap: 6px; }
+  .d { width: 32px; height: 28px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; background: #EFF3F8; color: #475569; }
+  .d.done { background: #1D5FD6; color: #FFF; }
+  .d.cur { background: #D94826; color: #FFF; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div>
+      <div class="brand">MEMORY ATLAS</div>
+      <div class="coord">SUPERBRAIN · 30-DAY PROTOCOL</div>
+      <div class="nav">
+        <div class="nav-h">Refresher Spine</div>
+        <div class="ni active"><span>30-Day Refresher</span><span class="mono">D05</span></div>
+        <div class="ni"><span>10 Keys Habits</span><span class="mono">6/10</span></div>
+        <div class="ni"><span>Brain C.O.D.E.</span><span class="mono">OWL</span></div>
+        <div class="nav-h">Story Campaigns</div>
+        <div class="ni"><span>Periodic Table</span><span class="mono">118</span></div>
+        <div class="ni"><span>Multiplication</span><span class="mono">12x</span></div>
+        <div class="nav-h">Spatial Gyms</div>
+        <div class="ni"><span>Memory Palace</span><span class="mono">LOCI</span></div>
+        <div class="ni"><span>Chain Theater</span><span class="mono">10W</span></div>
+        <div class="ni"><span>Names BE SUAVE</span><span class="mono">FACE</span></div>
+        <div class="ni"><span>Major Numbers</span><span class="mono">0-9</span></div>
+        <div class="ni"><span>Speed Reading</span><span class="mono">340W</span></div>
+      </div>
+    </div>
+    <div class="mono" style="color:#7DA2D9">LOCAL INDEXEDDB · SYNCED</div>
+  </aside>
+  <main class="main">
+    <header class="head">
+      <div>
+        <div class="kicker">SECTOR 01 · SPATIAL ENCODING</div>
+        <h1>Day 05: Mind Locations &amp; Periodic Story Conduit</h1>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="sl">Streak</div><div class="sv">05D</div></div>
+        <div class="stat"><div class="sl">Reading</div><div class="sv">340 WPM</div></div>
+        <div class="stat"><div class="sl">Palaces</div><div class="sv">03 MAPS</div></div>
+      </div>
+    </header>
+    <section class="grid">
+      <article class="sheet">
+        <div>
+          <div class="kicker">CHAIN LINKING · STORY MODE PREVIEW</div>
+          <div class="title">Elements 1–4: The Rocket Launch Story</div>
+          <p class="desc">Link each chemical element in sequence using exaggerated kinetic scenes so forward and backward recall fires automatically.</p>
+          <div class="chain">
+            <div class="link"><span class="pin">01</span><div><strong>Hydrogen (H)</strong> — A giant Fire Hydrant blasting water into orbit</div></div>
+            <div class="link"><span class="pin">02</span><div><strong>Helium (He)</strong> — Tied to 1,000 squeaky balloons lifting the hydrant</div></div>
+            <div class="link"><span class="pin">03</span><div><strong>Lithium (Li)</strong> — Exploding phone batteries smashing the balloons</div></div>
+            <div class="link"><span class="pin">04</span><div><strong>Beryllium (Be)</strong> — Giant glowing emerald barrels catching the sparks</div></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn1">Run Animated Story Mode</button>
+          <button class="btn2">Edit Custom Hooks</button>
+        </div>
+      </article>
+      <article class="blueprint">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-family:'Archivo';font-weight:700;font-size:18px">LOCI FLOORPLAN · HOME ROOM A</div>
+          <span class="mono" style="color:#FF8C6B">CLOCKWISE ROUTE</span>
+        </div>
+        <div class="rooms">
+          <div class="room hot"><div class="rnum">LOCUS 01 · ENTRY LAMP</div><div class="rname">M.O.M. Formula</div><div class="rhook">A giant neon MOM glowing on the lampshade</div></div>
+          <div class="room"><div class="rnum">LOCUS 02 · ARMCHAIR</div><div class="rname">F.A.S.T.E.R.</div><div class="rhook">A Formula-1 wheel bolted onto the chair</div></div>
+          <div class="room"><div class="rnum">LOCUS 03 · SIDE TABLE</div><div class="rname">7 Lies of Learning</div><div class="rhook">Seven shattered glass myths on the oak top</div></div>
+          <div class="room"><div class="rnum">LOCUS 04 · WINDOW</div><div class="rname">10 Brain Foods</div><div class="rhook">Avocados &amp; blueberries raining on the glass</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between" class="mono">
+          <span>STATIONS LOCKED: 04 / 10</span>
+          <span style="color:#90B8F8">START WALKTHROUGH →</span>
+        </div>
+      </article>
+    </section>
+    <footer class="bar">
+      <div class="kicker">30-DAY QUEST PROGRESSION · PART I</div>
+      <div class="days">
+        <div class="d done">01</div><div class="d done">02</div><div class="d done">03</div><div class="d done">04</div><div class="d cur">05</div>
+        <div class="d">06</div><div class="d">07</div><div class="d">08</div><div class="d">09</div><div class="d">10</div><div class="d">11</div><div class="d">12</div>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

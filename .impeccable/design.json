@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:53:00Z",
+  "title": "Design System: Memory Atlas — Superbrain Daily Training Studio",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-locus": {
+        "role": "primary",
+        "displayName": "Cobalt Locus",
+        "canonical": "#1D5FD6",
+        "tonalRamp": ["#0A1E47", "#113375", "#174EB3", "#1D5FD6", "#4A82E8", "#7FA8F2", "#B8D1FA", "#EBF2FF"]
+      },
+      "vermilion-pin": {
+        "role": "secondary",
+        "displayName": "Vermilion Drafting Pin",
+        "canonical": "#D94826",
+        "tonalRamp": ["#4A1408", "#7D230E", "#B83A1C", "#D94826", "#E86D4E", "#F29982", "#F8C8BC", "#FDF0EC"]
+      },
+      "emerald-verified": {
+        "role": "tertiary",
+        "displayName": "Emerald Verified",
+        "canonical": "#147A50",
+        "tonalRamp": ["#062B1B", "#0C4D32", "#116442", "#147A50", "#309E70", "#68BF9B", "#B0E1CC", "#E8F6EF"]
+      },
+      "prussian-rail": {
+        "role": "neutral",
+        "displayName": "Prussian Blueprint Rail",
+        "canonical": "#14243E",
+        "tonalRamp": ["#09111F", "#10203A", "#14243E", "#1C3154", "#284573", "#4E76B8", "#95BDFB", "#EEF4FD"]
+      },
+      "vellum-ground": {
+        "role": "neutral",
+        "displayName": "Drafting Vellum",
+        "canonical": "#F3F5F8",
+        "tonalRamp": ["#131C2B", "#42526B", "#52637A", "#8EA4C4", "#C8D4E4", "#DCE4F0", "#F3F5F8", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Archivo 800)", "purpose": "Primary workspace headings and brand wordmark." },
+      "headline": { "displayName": "Headline (Archivo 700)", "purpose": "Major drafting sheet and blueprint panel headers." },
+      "title": { "displayName": "Title (Archivo 700)", "purpose": "Station landmarks, story chapters, and quest map headings." },
+      "body": { "displayName": "Body (Public Sans 400)", "purpose": "Coaching briefings, vivid mnemonic scenes, and reading passages." },
+      "label": { "displayName": "Coordinate Mono (JetBrains Mono 700)", "purpose": "Tabular metrics, station pins, WPM, and quest day indices." }
+    },
+    "shadows": [
+      {
+        "name": "hairline-flat",
+        "value": "none",
+        "purpose": "Flat architectural surface hierarchy enforced via 1px hairline borders (#C8D4E4 / #284573) rather than ambient drop shadows."
+      }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Primary strong ease-out for view transitions, Story Conduit beats, and press release." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "On-screen movement and layout shifts." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Mobile navigation drawer entry and exit." },
+      { "name": "press-scale", "value": "scale(0.96) 150ms", "purpose": "Tactile active button press feedback, disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Locus Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action trigger for launching interactive drills and story modes.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg><span>Launch Interactive Body Folders</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-cobalt, #1D5FD6); color: #FFFFFF; border: none; border-radius: 8px; padding: 9px 14px 9px 16px; font-family: 'Public Sans', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: transform 150ms cubic-bezier(0.23,1,0.32,1), background-color 150ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary:hover { background: var(--accent-cobalt-hover, #174EB3); } .ds-btn-primary:active { transform: scale(0.96); } .ds-btn-primary:focus-visible { outline: 2px solid #1D5FD6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Vermilion Coordinate Pin Button",
+      "kind": "button",
+      "refersTo": "button-action-pin",
+      "description": "Active coordinate pin and Story Cinema / Recall Mode control.",
+      "html": "<button type=\"button\" class=\"ds-btn-pin\"><span>01</span><span>Hydrant (H)</span></button>",
+      "css": ".ds-btn-pin { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-vermilion, #D94826); color: #FFFFFF; border: none; border-radius: 6px; padding: 5px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; transition: transform 150ms cubic-bezier(0.23,1,0.32,1), background-color 150ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-pin:hover { background: var(--accent-vermilion-hover, #B83A1C); } .ds-btn-pin:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Secondary Vellum Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary workflow button for completion toggles and mode controls.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Mark Day 5 Complete</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: #F3F5F8; color: #131C2B; border: 1px solid #C8D4E4; border-radius: 8px; padding: 8px 14px; font-family: 'Public Sans', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: transform 150ms cubic-bezier(0.23,1,0.32,1), background-color 150ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-secondary:hover { background: #E7ECF4; } .ds-btn-secondary:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Drafting Sheet Card",
+      "kind": "card",
+      "refersTo": "sheet-card",
+      "description": "Primary light work sheet on the drafting-vellum canvas.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-sheet-head\">Refresher Briefing &amp; Mechanics</div><p class=\"ds-sheet-body\">Attach ten neuro-nutrients onto physical body stations using vivid scale and absurd motion.</p></div>",
+      "css": ".ds-sheet { background: #FFFFFF; border: 1px solid #C8D4E4; border-radius: 12px; padding: 20px; color: #131C2B; font-family: 'Public Sans', sans-serif; } .ds-sheet-head { font-family: 'Archivo', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; } .ds-sheet-body { margin-top: 8px; font-size: 14px; line-height: 1.55; color: #42526B; }"
+    },
+    {
+      "name": "Prussian Rail Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Active navigation row inside the 260px Prussian-navy left rail.",
+      "html": "<div class=\"ds-nav-wrap\"><button type=\"button\" class=\"ds-nav-item ds-nav-active\"><span>30-Day Refresher</span><span class=\"ds-nav-tag\">D05</span></button></div>",
+      "css": ".ds-nav-wrap { background: #14243E; padding: 12px; border-radius: 10px; } .ds-nav-item { display: flex; width: 228px; align-items: center; justify-content: space-between; border: none; border-radius: 7px; padding: 10px 12px; font-family: 'Public Sans', sans-serif; font-size: 13.5px; cursor: pointer; } .ds-nav-active { background: #1D5FD6; color: #FFFFFF; font-weight: 700; } .ds-nav-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-variant-numeric: tabular-nums; color: #DCE9FF; }"
+    },
+    {
+      "name": "Active Recall Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Teach-back and custom visual hook field with vermilion caret.",
+      "html": "<input type=\"text\" class=\"ds-input\" placeholder=\"Write your vivid visual hook...\" />",
+      "css": ".ds-input { width: 100%; background: #FFFFFF; color: #131C2B; caret-color: #D94826; border: 1px solid #B9C8DC; border-radius: 8px; padding: 8px 12px; font-family: 'Public Sans', sans-serif; font-size: 13.5px; } .ds-input::placeholder { color: #64748B; } .ds-input:focus { outline: 2px solid #1D5FD6; outline-offset: 1px; border-color: #1D5FD6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Memory Atlas",
+    "overview": "Memory Atlas treats accelerated learning and ancient mnemonic arts as a precision spatial drawing studio rather than a passive video catalog or noisy gamified dashboard. Rooted in Simonides' Method of Loci and architectural drafting rooms, the workspace pairs a deep Prussian blueprint navigation rail with cool drafting-vellum work sheets and dark interactive blueprint boards where every memory hook carries an exact numbered coordinate.\n\nThe system explicitly rejects dark-neon AI brain meshes, glassmorphic decoration, flat monochrome minimalism, and repetitive nested card walls. Visual energy concentrates where cognition happens: cobalt locus paths mark mastery and primary actions, vermilion drafting pins mark active days and vivid story beats, and monospace coordinates anchor WPM readouts, session minute budgets, and room stations with tabular stillness.",
+    "keyCharacteristics": [
+      "High-contrast dual-surface architecture pairing light drafting-vellum work sheets with deep Prussian blueprint spatial boards.",
+      "Numbered vermilion coordinate pins and continuous hairline drafting conduits that make sequence and spatial routing legible at a glance.",
+      "Strict single-declaration hairline elevation with zero decorative drop shadows, gradient text, or uppercase eyebrow kickers above headings.",
+      "Self-hosted Archivo, Public Sans, and JetBrains Mono type hierarchy tuned for long reading comfort and zero-jitter tabular telemetry."
+    ],
+    "rules": [
+      {
+        "name": "The Coordinate Signal Rule",
+        "body": "Vermilion is reserved exclusively for active position markers—the current quest day, active locus pin, active story beat, and active reading pacer word. Never scatter vermilion as decorative fills across passive cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The Map-Only Grid Rule",
+        "body": "Two-axis blueprint grid lines (28px linear hairlines) appear strictly inside genuine coordinate canvases such as the Memory Palace SVG floorplan and anatomical Body Folder schematic—never as decorative wallpaper behind prose cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The Standing Headline Rule",
+        "body": "Headings carry their own visual weight without uppercase eyebrow kickers placed above them. Supporting metadata sits inline or directly beneath the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Metric Rule",
+        "body": "Every numerical readout (streaks, WPM, countdown timers, atomic numbers, station indices) uses JetBrains Mono with font-variant-numeric: tabular-nums so live updates never shift layout width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Declaration Elevation Rule",
+        "body": "Every container declares elevation once through a 1px hairline border—never combining a 1px border with an ambient shadow halo, and never nesting bordered cards inside bordered sheets.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use @theme-compiled font-display, font-sans, and font-mono utilities with tabular-nums on every metric and coordinate.",
+      "Do keep Lucide icons consistent across every surface using currentColor and absoluteStrokeWidth matched to adjacent text weight.",
+      "Do reserve .blueprint-grid strictly for real coordinate maps (Memory Palace floorplan, Body Folder schematic) and use solid #10203A for dark text theaters.",
+      "Do wrap all motion in MotionConfig reducedMotion='user' and name exact transitioned CSS properties."
+    ],
+    "donts": [
+      "Don't place small uppercase eyebrow kickers above headings.",
+      "Don't nest bordered cards inside .atlas-sheet containers—use flush hairline dividers or drafting conduits instead.",
+      "Don't use transition: all, gradient text, glassmorphic blur backdrops, hard offset shadows, or Unicode emoji in place of Lucide SVG icons.",
+      "Don't leave browser defaults unstyled—keep themed ::selection, vermilion caret, custom scrollbars, and cobalt :focus-visible outlines intact."
+    ]
+  }
+}

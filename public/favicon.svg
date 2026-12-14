@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#14243E" />
+  <rect x="44" y="44" width="424" height="424" rx="76" fill="#10203A" stroke="#2C4E86" stroke-width="6" />
+  <!-- Subtle architectural blueprint coordinate ticks -->
+  <line x1="128" y1="44" x2="128" y2="66" stroke="#4D77B8" stroke-width="5" />
+  <line x1="256" y1="44" x2="256" y2="72" stroke="#4D77B8" stroke-width="5" />
+  <line x1="384" y1="44" x2="384" y2="66" stroke="#4D77B8" stroke-width="5" />
+  <line x1="44" y1="172" x2="66" y2="172" stroke="#4D77B8" stroke-width="5" />
+  <line x1="44" y1="340" x2="66" y2="340" stroke="#4D77B8" stroke-width="5" />
+  <!-- Clockwise Loci architectural pathway forming geometric M-atlas -->
+  <path d="M 122 368 L 122 154 L 256 270 L 390 154 L 390 368" fill="none" stroke="#1D5FD6" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M 122 368 L 122 154 L 256 270 L 390 154" fill="none" stroke="#90B8F8" stroke-width="6" stroke-dasharray="14 12" />
+  <!-- Cobalt Locus Pins -->
+  <rect x="94" y="340" width="56" height="56" rx="12" fill="#1D5FD6" stroke="#EEF4FD" stroke-width="6" />
+  <rect x="94" y="126" width="56" height="56" rx="12" fill="#1D5FD6" stroke="#EEF4FD" stroke-width="6" />
+  <rect x="362" y="126" width="56" height="56" rx="12" fill="#1D5FD6" stroke="#EEF4FD" stroke-width="6" />
+  <rect x="362" y="340" width="56" height="56" rx="12" fill="#1D5FD6" stroke="#EEF4FD" stroke-width="6" />
+  <!-- Active Vermilion Coordinate Pin at center apex -->
+  <rect x="220" y="234" width="72" height="72" rx="14" fill="#D94826" stroke="#FFFFFF" stroke-width="8" />
+</svg>

@@ -1,0 +1,267 @@
+{
+  "title": "Choose the visual world for Superbrain Studio",
+  "question": "Both books are decoded (127,645 words, Brain Animal C.O.D.E. quiz, Fire Hydrant chain, Loci, B.E. S.U.A.V.E., 4-3-2-1 Speed Reading, 13-Day Kwik Start). Pick the visual world for your 30-Day Refresher & Story Mode workspace, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Botanical & Anatomical Field Plate",
+      "kicker": "THE ROLL",
+      "lineage": "Scientific anatomical plates, pressed botanical herbariums, and naturalist field notebooks",
+      "thesis": "A calm naturalist study studio where Body Folders, Brain Animal C.O.D.E., and 10 Keys Nutrition live like crisp scientific plates.",
+      "palette": [
+        "#132A22",
+        "#F6F7F2",
+        "#1F7A54",
+        "#C4831D",
+        "#7B3E65"
+      ],
+      "materials": [
+        "rag-paper cards",
+        "spruce-ink rail",
+        "anatomical line diagrams"
+      ],
+      "viewport": "Deep spruce navigation rail on the left; rag-paper main canvas opening directly onto Day 5 Body Folders with an interactive anatomical silhouette beacon plate beside the 30-Day Refresher track and 10 Keys habit strip.",
+      "risk": "Can drift scholarly or quiet if Story Mode scenes lack bold, absurd visual punch.",
+      "raised": [
+        {
+          "from": "rw-timetable-slide-rack",
+          "raise": "Every quest day and drill status now carries crisp fixed-cell completion marks and one dominant focal plate per screen."
+        },
+        {
+          "from": "pop-culture-shelf-streaming-title-card-wall",
+          "raise": "Opening a Story Mode beat or active recall card dims peripheral chrome so full attention locks onto the visual hook."
+        },
+        {
+          "from": "vernacular-ephemera-cassette-j-card",
+          "raise": "Every refresher lesson and practice gym wears a right-aligned minute budget so daily 15-minute sessions stay bounded."
+        },
+        {
+          "from": "signals-instruments-split-flap-concourse",
+          "raise": "WPM rates, daily streaks, and spaced-repetition intervals sit in fixed tabular cells with crisp zero-jitter updates."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Architectural Memory Atlas",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Architectural floorplans, Prussian blueprint drafting sheets, and spatial cartography",
+      "thesis": "A precision spatial atlas built around Method of Loci floorplans, numbered memory coordinates, and animated story conduits.",
+      "palette": [
+        "#14243E",
+        "#F3F5F8",
+        "#1D5FD6",
+        "#D94826",
+        "#131C2B"
+      ],
+      "materials": [
+        "drafting vellum",
+        "Prussian blueprint rail",
+        "vermilion coordinate pins"
+      ],
+      "viewport": "Prussian-navy navigation rail framing a crisp drafting-vellum workbench where today's Refresher lesson sits alongside a live 01-to-10 spatial Memory Palace route map and Chain-Link story conduit.",
+      "risk": "Familiar productivity-atlas aesthetic that many study dashboards converge toward unless the spatial map stays front and center.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-acetate",
+      "kind": "challenger",
+      "catalogId": "rw-manual-acetate-tab-board",
+      "label": "Acetate Tabbed Cognitive Manual",
+      "verdict": "competitive",
+      "lineage": "Color-coded boxed reference manuals with saturated section dividers and frosted reading leaves",
+      "thesis": "All 8 parts of Superbrain and every Story Mode deck organized as vivid color-indexed manual sections with crisp frosted study sheets.",
+      "palette": [
+        "#E05A2B",
+        "#F2B705",
+        "#0E7C86",
+        "#2649B2",
+        "#FAF9F5"
+      ],
+      "materials": [
+        "stepped color divider tabs",
+        "milk-white study leaves",
+        "crisp 90ms card snaps"
+      ],
+      "viewport": "Stepped 8-color section tab rail down the edge matching the 8 Superbrain parts; selecting a part floods its header band in section hue while clean milk-white cards hold the lesson, interactive drill, and 10 Keys checklist.",
+      "case": "Fuses cleanly for an 8-part curriculum and Periodic Table families; trades a bit of organic spatial warmth for unmistakable structural indexing.",
+      "risk": "Saturated divider colors can feel loud if too many hues appear on screen at once instead of one active section color at a time.",
+      "html": ".impeccable/mocks/decision/challenger-acetate.html",
+      "comp": ".impeccable/mocks/decision/challenger-acetate.png",
+      "hero": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-manual-acetate-tab-board.webp"
+    },
+    {
+      "id": "challenger-wayfinding",
+      "kind": "challenger",
+      "catalogId": "wayfinding-cartography-signage-terminal-yellow-wayfinding",
+      "label": "Wayfinding Mind-Path Studio",
+      "verdict": "competitive",
+      "lineage": "Schiphol international terminal signage, directional corridor bands, and monumental gate typography",
+      "thesis": "Zero-ambiguity daily cognitive wayfinding where saturated signal yellow marks only your active quest step and next spatial locus.",
+      "palette": [
+        "#141518",
+        "#F5C518",
+        "#F9FAFB",
+        "#15803D",
+        "#111317"
+      ],
+      "materials": [
+        "signal-yellow direction bands",
+        "obsidian signage rail",
+        "monumental station numerals"
+      ],
+      "viewport": "Obsidian left rail paired with a sticky Schiphol-yellow overhead cue band (DAY 05 -> BODY FOLDERS -> 12 MIN) guiding you into a stark white workbench for Story Mode, Loci routes, and 4-3-2-1 Speed Reading.",
+      "case": "Excels at daily habit momentum and clockwise Memory Palace routing; feels more industrial and utilitarian than imaginative story campaigns.",
+      "risk": "Can feel stark or airport-literal if yellow spills beyond directional cues into decorative widgets.",
+      "html": ".impeccable/mocks/decision/challenger-wayfinding.html",
+      "comp": ".impeccable/mocks/decision/challenger-wayfinding.png",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding.webp"
+    },
+    {
+      "id": "challenger-timetable",
+      "kind": "challenger",
+      "catalogId": "rw-timetable-slide-rack",
+      "label": "Timetable Slide Rack",
+      "verdict": "declined",
+      "lineage": "1971 backlit pocket airline timetables on goldenrod light tables",
+      "thesis": "All refresher lessons set on raked tinted glass slides at one fixed type size.",
+      "palette": [
+        "#D4A017",
+        "#1E293B",
+        "#F7F4E9",
+        "#C83E2B",
+        "#1F5E3B"
+      ],
+      "materials": [
+        "lit goldenrod bed",
+        "raked tinted glass",
+        "single-size gothic type"
+      ],
+      "viewport": "Lateral rack of 11-degree tilted slides over a lit goldenrod background.",
+      "case": "Single-size raked columns impede readability across dense Story Mode scenes, Periodic Table grids, and speed-reading passages.",
+      "risk": "Reads as a novelty aviation timetable rather than a daily memory studio.",
+      "kept": "Crisp fixed-cell completion marks and one dominant focal plate per screen.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack.webp"
+    },
+    {
+      "id": "challenger-streaming",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-streaming-title-card-wall",
+      "label": "Streaming Title Wall",
+      "verdict": "declined",
+      "lineage": "Dark media-catalog poster walls with expanding horizontal rows",
+      "thesis": "Course modules and Story Mode decks browsed as dark cinema poster carousels.",
+      "palette": [
+        "#0F1014",
+        "#1A1D24",
+        "#E50914",
+        "#F3F4F6"
+      ],
+      "materials": [
+        "matte dark wall",
+        "poster tiles",
+        "row-level dimming"
+      ],
+      "viewport": "Horizontal poster carousels where hovering a module expands its summary.",
+      "case": "Encourages passive media browsing instead of active daily recall and hides study progress until focused.",
+      "risk": "Feels like a video library rather than an interactive training instrument.",
+      "kept": "Active-focus isolation that dims peripheral chrome while studying a single story hook.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-streaming-title-card-wall-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/pop-culture-shelf-streaming-title-card-wall.webp"
+    },
+    {
+      "id": "challenger-cassette",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-cassette-j-card",
+      "label": "Cassette J-Card",
+      "verdict": "declined",
+      "lineage": "Hand-lettered 90-minute cassette inlays ruled in ballpoint ink",
+      "thesis": "The 30-day quest formatted as a folded Side A and Side B timed tracklist.",
+      "palette": [
+        "#1E40AF",
+        "#F8F7F2",
+        "#DC2626",
+        "#6B7280"
+      ],
+      "materials": [
+        "lined inlay paper",
+        "ballpoint blue ink",
+        "folded spine card"
+      ],
+      "viewport": "Two-column ruled tracklist flipping between Side A lessons and Side B drills.",
+      "case": "Cannot naturally host interactive Memory Palaces, Periodic Table grids, or visual speed-reading pacers without feeling like costume.",
+      "risk": "Nostalgic analog novelty breaks down during complex spatial drills.",
+      "kept": "Right-aligned minute budgets beside every lesson and drill to keep daily practice tight.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-cassette-j-card-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-cassette-j-card.webp"
+    },
+    {
+      "id": "challenger-splitflap",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-split-flap-concourse",
+      "label": "Split-Flap Concourse",
+      "verdict": "declined",
+      "lineage": "Rail concourse mechanical departure boards with cascading letter flaps",
+      "thesis": "Daily review queues and drill metrics displayed as an all-caps black departure board.",
+      "palette": [
+        "#111317",
+        "#2A2E35",
+        "#F59E0B",
+        "#FFFFFF",
+        "#EF4444"
+      ],
+      "materials": [
+        "matte black flaps",
+        "brushed steel frame",
+        "amber status lamps"
+      ],
+      "viewport": "Full-screen tabular departure rows ticking through spaced-repetition drills.",
+      "case": "All-caps mechanical rows crowd out vivid story visualization, illustrations, and comfortable reading passages.",
+      "risk": "Reads like a transit departure monitor rather than an imaginative memory studio.",
+      "kept": "Fixed tabular numeric cells for WPM, streaks, and spaced-repetition intervals with zero jitter.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "A clean modern SaaS learning dashboard with white cards, soft slate borders, and an indigo primary accent.",
+    "palette": [
+      "#FFFFFF",
+      "#F8FAFC",
+      "#0F172A",
+      "#4F46E5",
+      "#10B981"
+    ],
+    "materials": [
+      "clean grid",
+      "rounded cards",
+      "standard SaaS sidebar"
+    ],
+    "viewport": "Standard left sidebar with top progress stats and clean grid cards for the 30-Day Refresher and drills.",
+    "risk": "Clean and familiar, yet visually indistinguishable from generic study or productivity apps.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}

@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Local copyrighted reference materials (books, PDFs, transcripts, extracted notes)
+reference/
+
+# Impeccable local overrides
+.impeccable/config.local.json
+
+# Environment & OS files
+.env
+.env.*
+.vercel
+.DS_Store
+Thumbs.db
