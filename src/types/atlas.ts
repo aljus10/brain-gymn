@@ -26,6 +26,14 @@ export interface BookPillar {
   points: BookPillarPoint[];
 }
 
+export interface BookQuizQuestion {
+  id: string;
+  scenario: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
 export interface BookSummary {
   id: string;
   tier: StaircaseTier;
@@ -45,6 +53,8 @@ export interface BookSummary {
     teachBackPrompt: string;
   };
   bottomLineDelta: string;
+  digestionChecklist?: string[];
+  masteryQuiz?: BookQuizQuestion[];
 }
 
 export type BrainAnimalCode = 'C' | 'O' | 'D' | 'E';
@@ -162,4 +172,7 @@ export interface AtlasState {
   customBookSummaries: BookSummary[];
   digestedBookIds: string[];
   bookNotes: Record<string, string>;
+  bookChecklistDone: Record<string, number[]>;
+  bookQuizPassed: Record<string, { score: number; total: number; passedAt: string }>;
+  staircaseLockEnabled: boolean;
 }

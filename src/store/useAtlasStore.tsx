@@ -59,6 +59,9 @@ export function createInitialState(): AtlasState {
     customBookSummaries: [],
     digestedBookIds: [],
     bookNotes: {},
+    bookChecklistDone: {},
+    bookQuizPassed: {},
+    staircaseLockEnabled: true,
   };
 }
 
@@ -91,6 +94,9 @@ interface AtlasContextValue {
   deleteBookSummary: (id: string) => void;
   toggleBookDigested: (id: string) => void;
   saveBookNote: (bookId: string, note: string) => void;
+  toggleBookChecklistItem: (bookId: string, itemIndex: number, totalItems: number) => void;
+  recordBookQuizPass: (bookId: string, score: number, total: number, totalChecklistItems: number) => void;
+  toggleStaircaseLock: () => void;
   exportBackupJSON: () => string;
   importBackupJSON: (raw: string) => { ok: boolean; error?: string };
   resetAllData: () => void;
@@ -400,6 +406,64 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     [updateState],
   );
 
+  const toggleBookChecklistItem = useCallback(
+    (bookId: string, itemIndex: number, totalItems: number) =>
+      updateState((prev) => {
+        const map = prev.bookChecklistDone || {};
+        const curr = map[bookId] || [];
+        const nextItems = curr.includes(itemIndex)
+          ? curr.filter((i) => i !== itemIndex)
+          : [...curr, itemIndex].sort((a, b) => a - b);
+        const allChecked = totalItems > 0 && nextItems.length >= totalItems;
+        const quizPassed = Boolean((prev.bookQuizPassed || {})[bookId]);
+        const currentDigested = prev.digestedBookIds || [];
+        const digestedBookIds =
+          allChecked && quizPassed && !currentDigested.includes(bookId)
+            ? [...currentDigested, bookId]
+            : currentDigested;
+
+        return {
+          ...prev,
+          bookChecklistDone: { ...map, [bookId]: nextItems },
+          digestedBookIds,
+        };
+      }),
+    [updateState],
+  );
+
+  const recordBookQuizPass = useCallback(
+    (bookId: string, score: number, total: number, totalChecklistItems: number) =>
+      updateState((prev) => {
+        const nextQuizMap = {
+          ...(prev.bookQuizPassed || {}),
+          [bookId]: { score, total, passedAt: todayISO() },
+        };
+        const checkedCount = ((prev.bookChecklistDone || {})[bookId] || []).length;
+        const allChecked = totalChecklistItems === 0 || checkedCount >= totalChecklistItems;
+        const currentDigested = prev.digestedBookIds || [];
+        const digestedBookIds =
+          allChecked && !currentDigested.includes(bookId)
+            ? [...currentDigested, bookId]
+            : currentDigested;
+
+        return {
+          ...prev,
+          bookQuizPassed: nextQuizMap,
+          digestedBookIds,
+        };
+      }),
+    [updateState],
+  );
+
+  const toggleStaircaseLock = useCallback(
+    () =>
+      updateState((prev) => ({
+        ...prev,
+        staircaseLockEnabled: !(prev.staircaseLockEnabled ?? true),
+      })),
+    [updateState],
+  );
+
   const exportBackupJSON = useCallback(() => JSON.stringify(state, null, 2), [state]);
 
   const importBackupJSON = useCallback(
@@ -457,6 +521,9 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
         deleteBookSummary,
         toggleBookDigested,
         saveBookNote,
+        toggleBookChecklistItem,
+        recordBookQuizPass,
+        toggleStaircaseLock,
         exportBackupJSON,
         importBackupJSON,
         resetAllData,

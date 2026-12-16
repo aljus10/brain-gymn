@@ -1,6 +1,8 @@
-import type { BookSummary, CustomStoryDeck, StaircaseTier } from '../types/atlas';
+import type { BookQuizQuestion, BookSummary, CustomStoryDeck, StaircaseTier } from '../types/atlas';
 import { BOOKS_TIERS_1_TO_2 } from './booksTiers1to2';
 import { BOOKS_TIERS_3_TO_5 } from './booksTiers3to5';
+import { DIGESTION_GATES_TIERS_1_TO_2, type BookDigestionGate } from './digestionGatesTiers1to2';
+import { DIGESTION_GATES_TIERS_3_TO_5 } from './digestionGatesTiers3to5';
 
 export interface StaircaseTierMeta {
   tier: StaircaseTier;
@@ -54,10 +56,71 @@ export const STAIRCASE_TIERS: StaircaseTierMeta[] = [
   },
 ];
 
-export const CURATED_BOOK_SUMMARIES: BookSummary[] = [
-  ...BOOKS_TIERS_1_TO_2,
-  ...BOOKS_TIERS_3_TO_5,
-];
+const ALL_GATES: Record<string, BookDigestionGate> = {
+  ...DIGESTION_GATES_TIERS_1_TO_2,
+  ...DIGESTION_GATES_TIERS_3_TO_5,
+};
+
+export const CURATED_BOOK_SUMMARIES: BookSummary[] = [...BOOKS_TIERS_1_TO_2, ...BOOKS_TIERS_3_TO_5].map((book) => ({
+  ...book,
+  digestionChecklist: book.digestionChecklist || ALL_GATES[book.id]?.digestionChecklist,
+  masteryQuiz: book.masteryQuiz || ALL_GATES[book.id]?.masteryQuiz,
+}));
+
+/**
+ * Returns the real-life Digestion Checklist and Scenario Mastery Quiz for any book.
+ * Guarantees user-built books without custom quiz questions still get a meaningful
+ * 3-item checklist + 2-question applied recall test derived from their pillars.
+ */
+export function getBookDigestionGate(book: BookSummary): BookDigestionGate {
+  const checklist =
+    book.digestionChecklist && book.digestionChecklist.length > 0
+      ? book.digestionChecklist
+      : [
+          `Executed the 5-Min Floor rep: ${book.execution.floor5Min}`,
+          `Applied the 15-Min Flow drill: ${book.execution.flow15Min}`,
+          `Protected the Not-To-Do guardrail: ${book.execution.notToDo}`,
+        ];
+
+  if (book.masteryQuiz && book.masteryQuiz.length > 0) {
+    return { digestionChecklist: checklist, masteryQuiz: book.masteryQuiz };
+  }
+
+  const firstPillar = book.pillars[0];
+  const firstPoint = firstPillar?.points[0];
+  const firstModel = book.mentalModels[0];
+
+  const fallbackQuiz: BookQuizQuestion[] = [
+    {
+      id: `${book.id}-auto-q1`,
+      scenario: `A friend asks you for the single highest-leverage takeaway from "${book.title}" by ${book.author} before deciding how to act today. Which response captures its core thesis?`,
+      options: [
+        'Just read the summary passively once and move straight to the next book.',
+        book.coreThesis,
+        'Wait until you have 3 uninterrupted hours of motivation before doing anything.',
+      ],
+      correctIndex: 1,
+      explanation: `Core thesis of ${book.title}: ${book.coreThesis}`,
+    },
+    {
+      id: `${book.id}-auto-q2`,
+      scenario: firstPoint
+        ? `Someone faces the exact problem addressed in "${firstPillar.title}". Applying "${firstPoint.lead}", what is the soundest action?`
+        : `How should you apply "${firstModel?.label || book.title}" in real life without burning out?`,
+      options: [
+        firstPoint ? firstPoint.detail : book.execution.floor5Min,
+        book.execution.notToDo.replace(/^Never\s+/i, 'Routinely '),
+        'Ignore small daily steps and rely solely on occasional bursts of willpower.',
+      ],
+      correctIndex: 0,
+      explanation: firstModel
+        ? `${firstModel.label}: ${firstModel.explanation}`
+        : `Apply ${book.execution.floor5Min}`,
+    },
+  ];
+
+  return { digestionChecklist: checklist, masteryQuiz: fallbackQuiz };
+}
 
 /**
  * Converts any BookSummary into an animated CustomStoryDeck so the learner can
@@ -96,16 +159,18 @@ export function bookSummaryToStoryDeck(book: BookSummary, createdAt: string): Cu
 
 /**
  * Copyable AI prompt template matching .agents/rules/book-summary-builder.md
- * so the user can distill any future book into the exact Memory Atlas JSON schema.
+ * including the 2-Stage Digestion Gate (Real-Life Checklist + Applied Scenario Quiz).
  */
-export const BOOK_BUILDER_AI_PROMPT = `Distill the book "[BOOK TITLE]" by [AUTHOR] into a single valid JSON object matching Memory Atlas's 6-Part Book Summary Builder schema.
+export const BOOK_BUILDER_AI_PROMPT = `Distill the book "[BOOK TITLE]" by [AUTHOR] into a single valid JSON object matching Memory Atlas's 6-Part Book Summary Builder + Digestion Gate schema.
 
 Rules:
-- Keep it crisp, high-density, and practical (70% of the book's operational value in 5-7 min read time).
+- Crisp, high-density, practical (70% of the book's operational value in 5-7 min).
 - No fluff, no invented quotes, and no fabricated page numbers.
-- Group into 3-4 structured pillars, each with 3-4 sharp { "lead", "detail" } takeaways.
-- Include 2-3 sticky mentalModels, an Anti-Shelf-Help execution protocol (floor5Min, flow15Min, notToDo, teachBackPrompt), and a bottomLineDelta explaining what this book adds to my Human Upgrade Staircase.
-- Choose tier: 1 (Mindset & Brain OS), 2 (Execution & Time Systems), 3 (Financial Literacy & Leverage), 4 (Business & Creation), or 5 (Health, Longevity & Systems).
+- Group into 3-4 pillars with 3-4 sharp { "lead", "detail" } points each.
+- Include 2-3 sticky mentalModels, Anti-Shelf-Help execution (floor5Min, flow15Min, notToDo, teachBackPrompt), and bottomLineDelta.
+- Include "digestionChecklist": 3 concrete, observable real-life actions to verify I actually lived the book.
+- Include "masteryQuiz": 3 realistic scenario questions framed around someone else's dilemma (not rote trivia), each with 3 options, correctIndex (0, 1, or 2), and explanation.
+- Choose tier: 1 (Mindset), 2 (Execution), 3 (Finance), 4 (Business), or 5 (Longevity & Systems).
 
 Return ONLY raw JSON in this exact shape:
 {
@@ -132,7 +197,21 @@ Return ONLY raw JSON in this exact shape:
     "notToDo": "Specific comfort trap or guardrail to block.",
     "teachBackPrompt": "Active recall reflection question."
   },
-  "bottomLineDelta": "What is distinct here vs. earlier staircase rungs."
+  "bottomLineDelta": "What is distinct here vs. earlier staircase rungs.",
+  "digestionChecklist": [
+    "Real-life concrete action #1 I completed outside the app.",
+    "Real-life concrete action #2 I completed outside the app.",
+    "Real-life concrete action #3 I completed outside the app."
+  ],
+  "masteryQuiz": [
+    {
+      "id": "q1",
+      "scenario": "Realistic dilemma involving a friend, coworker, or builder...",
+      "options": ["Option A", "Option B", "Option C"],
+      "correctIndex": 1,
+      "explanation": "Why this option applies the book's real mental model."
+    }
+  ]
 }`;
 
 export function parseImportedBookJSON(raw: string): { ok: true; book: BookSummary } | { ok: false; error: string } {
@@ -177,6 +256,31 @@ export function parseImportedBookJSON(raw: string): { ok: true; book: BookSummar
           .map((m) => ({ label: m.label.trim(), explanation: m.explanation.trim() }))
       : [];
 
+    const digestionChecklist = Array.isArray(parsed.digestionChecklist)
+      ? parsed.digestionChecklist.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim())
+      : undefined;
+
+    const masteryQuiz = Array.isArray(parsed.masteryQuiz)
+      ? parsed.masteryQuiz
+          .filter(
+            (q) =>
+              q &&
+              typeof q.scenario === 'string' &&
+              Array.isArray(q.options) &&
+              q.options.length >= 2 &&
+              typeof q.correctIndex === 'number' &&
+              q.correctIndex >= 0 &&
+              q.correctIndex < q.options.length,
+          )
+          .map((q, idx) => ({
+            id: typeof q.id === 'string' && q.id.trim() ? q.id.trim() : `imp-q-${idx + 1}`,
+            scenario: q.scenario.trim(),
+            options: q.options.map((o) => String(o).trim()),
+            correctIndex: q.correctIndex,
+            explanation: typeof q.explanation === 'string' ? q.explanation.trim() : 'Matches the book’s core mental model.',
+          }))
+      : undefined;
+
     const exec = parsed.execution;
     const book: BookSummary = {
       id: `user-book-${Date.now()}`,
@@ -200,6 +304,8 @@ export function parseImportedBookJSON(raw: string): { ok: true; book: BookSummar
         teachBackPrompt: exec?.teachBackPrompt?.trim() || `What single idea from ${parsed.title.trim()} will change your next 24 hours?`,
       },
       bottomLineDelta: parsed.bottomLineDelta?.trim() || 'Added to your personal Human Upgrade Staircase.',
+      digestionChecklist: digestionChecklist && digestionChecklist.length > 0 ? digestionChecklist : undefined,
+      masteryQuiz: masteryQuiz && masteryQuiz.length > 0 ? masteryQuiz : undefined,
     };
 
     return { ok: true, book };

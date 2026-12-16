@@ -29,6 +29,10 @@ Every book summary—whether written in Markdown or stored as a `BookSummary` re
      - **Active Teach-Back Prompt**: A one-sentence recall question stored in IndexedDB.
 6. **Bottom-Line Delta (Cross-Book Staircase Positioning)**
    - Explicitly explain what is *distinct* in this book compared to earlier rungs on the staircase, neutralizing familiarity bias (*"I already know this"*).
+7. **2-Stage Digestion Gate (Earned Progression)**
+   - Reading the summary = *eating* the book. Unlocking the next rung requires *digesting* it via:
+     - **Real-Life Digestion Checklist (`digestionChecklist`)**: 3 observable, real-world life actions completed outside the app (concrete enough to answer honestly Yes/No).
+     - **Applied Scenario Mastery Quiz (`masteryQuiz`)**: 3 situational questions framed around *someone else's real-life dilemma* (never rote trivia). Each question has 3 realistic choices (`options`), `correctIndex`, and a crisp `explanation` reinforcing the book's mental model. Passing `3/3` + completing all `3/3` checklist actions automatically marks the book **DIGESTED** and unlocks the next Staircase rung.
 
 ---
 
