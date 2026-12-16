@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { get, set } from 'idb-keyval';
 import type {
   AtlasState,
+  BookSummary,
   BrainAnimalResult,
   CustomStoryDeck,
   DailyHabitLog,
@@ -55,6 +56,9 @@ export function createInitialState(): AtlasState {
     speedSessions: [],
     kwikStartCompleted: [],
     focusRecallMode: false,
+    customBookSummaries: [],
+    digestedBookIds: [],
+    bookNotes: {},
   };
 }
 
@@ -83,6 +87,10 @@ interface AtlasContextValue {
   updateVocabCard: (card: VocabCard) => void;
   addVocabCard: (card: VocabCard) => void;
   addSpeedSession: (session: SpeedReadingSession) => void;
+  upsertBookSummary: (book: BookSummary) => void;
+  deleteBookSummary: (id: string) => void;
+  toggleBookDigested: (id: string) => void;
+  saveBookNote: (bookId: string, note: string) => void;
   exportBackupJSON: () => string;
   importBackupJSON: (raw: string) => { ok: boolean; error?: string };
   resetAllData: () => void;
@@ -349,6 +357,49 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     [updateState],
   );
 
+  const upsertBookSummary = useCallback(
+    (book: BookSummary) =>
+      updateState((prev) => {
+        const list = prev.customBookSummaries || [];
+        const idx = list.findIndex((b) => b.id === book.id);
+        const customBookSummaries = idx >= 0 ? list.map((b) => (b.id === book.id ? book : b)) : [book, ...list];
+        return { ...prev, customBookSummaries };
+      }),
+    [updateState],
+  );
+
+  const deleteBookSummary = useCallback(
+    (id: string) =>
+      updateState((prev) => ({
+        ...prev,
+        customBookSummaries: (prev.customBookSummaries || []).filter((b) => b.id !== id),
+        digestedBookIds: (prev.digestedBookIds || []).filter((bid) => bid !== id),
+      })),
+    [updateState],
+  );
+
+  const toggleBookDigested = useCallback(
+    (id: string) =>
+      updateState((prev) => {
+        const current = prev.digestedBookIds || [];
+        const has = current.includes(id);
+        return {
+          ...prev,
+          digestedBookIds: has ? current.filter((x) => x !== id) : [...current, id],
+        };
+      }),
+    [updateState],
+  );
+
+  const saveBookNote = useCallback(
+    (bookId: string, note: string) =>
+      updateState((prev) => ({
+        ...prev,
+        bookNotes: { ...(prev.bookNotes || {}), [bookId]: note },
+      })),
+    [updateState],
+  );
+
   const exportBackupJSON = useCallback(() => JSON.stringify(state, null, 2), [state]);
 
   const importBackupJSON = useCallback(
@@ -402,6 +453,10 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
         updateVocabCard,
         addVocabCard,
         addSpeedSession,
+        upsertBookSummary,
+        deleteBookSummary,
+        toggleBookDigested,
+        saveBookNote,
         exportBackupJSON,
         importBackupJSON,
         resetAllData,

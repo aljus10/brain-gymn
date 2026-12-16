@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Menu, Smartphone, WifiOff } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
-import { AtlasProvider, todayISO, useAtlas } from './store/useAtlasStore';
+import { AtlasProvider, useAtlas } from './store/useAtlasStore';
 import { Sidebar } from './components/Sidebar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { usePwaInstall } from './hooks/usePwaInstall';
 import { RefresherView } from './views/RefresherView';
+import { BookVaultView } from './views/BookVaultView';
 import { HabitsView } from './views/HabitsView';
 import { BrainCodeView } from './views/BrainCodeView';
 import { PeriodicTableStoryView } from './views/PeriodicTableStoryView';
@@ -21,6 +22,7 @@ import type { RouteId } from './types/atlas';
 
 const VALID_ROUTES: RouteId[] = [
   'refresher',
+  'book-vault',
   'habits',
   'brain-code',
   'story-periodic',
@@ -36,6 +38,7 @@ const VALID_ROUTES: RouteId[] = [
 
 const ROUTE_SHORT_TITLE: Record<RouteId, string> = {
   refresher: 'MEMORY ATLAS',
+  'book-vault': 'BOOK STAIRCASE',
   habits: '10 KEYS & HABITS',
   'brain-code': 'BRAIN C.O.D.E.',
   'story-periodic': 'PERIODIC STORIES',
@@ -100,12 +103,12 @@ function AtlasWorkspace() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [route]);
 
-  const todayKeysDone = state.habitLogs[todayISO()]?.keysCompleted.length ?? 0;
-
   const renderView = () => {
     switch (route) {
       case 'refresher':
         return <RefresherView onNavigate={setRoute} />;
+      case 'book-vault':
+        return <BookVaultView onNavigate={setRoute} />;
       case 'habits':
         return <HabitsView />;
       case 'brain-code':
@@ -203,7 +206,6 @@ function AtlasWorkspace() {
       <MobileBottomNav
         activeRoute={route}
         lastStoryRoute={lastStoryRoute}
-        todayKeysDone={todayKeysDone}
         onSelectRoute={setRoute}
         onOpenAllTools={() => setMobileNavOpen(true)}
       />

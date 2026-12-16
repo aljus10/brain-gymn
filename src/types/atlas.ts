@@ -1,5 +1,6 @@
 export type RouteId =
   | 'refresher'
+  | 'book-vault'
   | 'habits'
   | 'brain-code'
   | 'story-periodic'
@@ -11,6 +12,40 @@ export type RouteId =
   | 'names-faces'
   | 'vocab-numbers'
   | 'speed-reading';
+
+export type StaircaseTier = 1 | 2 | 3 | 4 | 5;
+
+export interface BookPillarPoint {
+  lead: string;
+  detail: string;
+}
+
+export interface BookPillar {
+  title: string;
+  subtitle?: string;
+  points: BookPillarPoint[];
+}
+
+export interface BookSummary {
+  id: string;
+  tier: StaircaseTier;
+  orderInTier: number;
+  title: string;
+  author: string;
+  category: string;
+  sourceType: 'decoded-local' | 'curated-briefing' | 'user-built';
+  readTimeMin: number;
+  coreThesis: string;
+  pillars: BookPillar[];
+  mentalModels: { label: string; explanation: string }[];
+  execution: {
+    floor5Min: string;
+    flow15Min: string;
+    notToDo: string;
+    teachBackPrompt: string;
+  };
+  bottomLineDelta: string;
+}
 
 export type BrainAnimalCode = 'C' | 'O' | 'D' | 'E';
 
@@ -124,4 +159,7 @@ export interface AtlasState {
   speedSessions: SpeedReadingSession[];
   kwikStartCompleted: number[]; // 1..13
   focusRecallMode: boolean;
+  customBookSummaries: BookSummary[];
+  digestedBookIds: string[];
+  bookNotes: Record<string, string>;
 }

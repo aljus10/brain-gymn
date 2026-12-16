@@ -153,9 +153,13 @@ export function RefresherView({ onNavigate }: RefresherViewProps) {
             <div className="font-mono text-[9.5px] font-semibold tracking-[0.04em] text-[#52637A] uppercase sm:text-[10.5px]">
               10 Keys
             </div>
-            <div className="tabular mt-0.5 font-mono text-[15px] font-bold text-[#131C2B] sm:text-[19px]">
+            <button
+              type="button"
+              onClick={() => onNavigate('habits')}
+              className="atlas-press tabular mt-0.5 block font-mono text-[15px] font-bold text-[#131C2B] hover:text-[#1D5FD6] sm:text-[19px]"
+            >
               {String(todayKeys).padStart(2, '0')}/10
-            </div>
+            </button>
           </div>
 
           <div className="border-l border-[#DCE4F0] pl-2 sm:border-[#C8D4E4] sm:pl-4">

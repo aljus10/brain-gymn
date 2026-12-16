@@ -46,6 +46,13 @@
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
+      "name": "Book Staircase",
+      "short_name": "Books",
+      "description": "Read 5-Tier curated book summaries and build new ones",
+      "url": "/?view=book-vault",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "Periodic Stories",
       "short_name": "Periodic",
       "description": "Practice animated Periodic Table chain stories",

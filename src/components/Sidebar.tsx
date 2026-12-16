@@ -11,6 +11,7 @@ import {
   Grid2x2,
   Hash,
   HeartPulse,
+  Layers,
   Link2,
   MapPin,
   PenTool,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import type { RouteId } from '../types/atlas';
 import { useAtlas, todayISO } from '../store/useAtlasStore';
+import { CURATED_BOOK_SUMMARIES } from '../data/bookVault';
 
 interface SidebarProps {
   activeRoute: RouteId;
@@ -64,6 +66,8 @@ export function Sidebar({
   const keysDone = todayLog?.keysCompleted.length ?? 0;
   const latestWpm = state.speedSessions[0]?.wpm;
   const animalTag = state.brainAnimal ? state.brainAnimal.dominant : 'QUIZ';
+  const totalBooks = CURATED_BOOK_SUMMARIES.length + (state.customBookSummaries?.length ?? 0);
+  const digestedBooks = state.digestedBookIds?.length ?? 0;
   const canWebShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   const groups: { heading: string; items: NavEntry[] }[] = [
@@ -71,6 +75,7 @@ export function Sidebar({
       heading: 'Refresher Spine',
       items: [
         { id: 'refresher', label: '30-Day Refresher', tag: `D${String(state.activeDay).padStart(2, '0')}`, icon: Compass },
+        { id: 'book-vault', label: 'Book Staircase', tag: `${digestedBooks}/${totalBooks}`, icon: Layers },
         { id: 'habits', label: '10 Keys & Habits', tag: `${keysDone}/10`, icon: HeartPulse },
         { id: 'brain-code', label: 'Brain C.O.D.E.', tag: animalTag, icon: Brain },
       ],

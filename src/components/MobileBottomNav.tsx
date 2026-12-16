@@ -1,21 +1,27 @@
-import { Compass, HeartPulse, LayoutGrid, MapPin, Sparkles } from 'lucide-react';
+import { Compass, Layers, LayoutGrid, MapPin, Sparkles } from 'lucide-react';
 import type { RouteId } from '../types/atlas';
 
 interface MobileBottomNavProps {
   activeRoute: RouteId;
   lastStoryRoute: RouteId;
-  todayKeysDone: number;
   onSelectRoute: (route: RouteId) => void;
   onOpenAllTools: () => void;
 }
 
 const STORY_ROUTES: RouteId[] = ['story-periodic', 'story-math', 'story-custom'];
-const SECONDARY_ROUTES: RouteId[] = ['brain-code', 'body-sun', 'chain-theater', 'names-faces', 'vocab-numbers', 'speed-reading'];
+const SECONDARY_ROUTES: RouteId[] = [
+  'habits',
+  'brain-code',
+  'body-sun',
+  'chain-theater',
+  'names-faces',
+  'vocab-numbers',
+  'speed-reading',
+];
 
 export function MobileBottomNav({
   activeRoute,
   lastStoryRoute,
-  todayKeysDone,
   onSelectRoute,
   onOpenAllTools,
 }: MobileBottomNavProps) {
@@ -31,6 +37,13 @@ export function MobileBottomNav({
       onClick: () => onSelectRoute('refresher'),
     },
     {
+      id: 'books',
+      label: 'Books',
+      active: activeRoute === 'book-vault',
+      icon: Layers,
+      onClick: () => onSelectRoute('book-vault'),
+    },
+    {
       id: 'stories',
       label: 'Stories',
       active: isStoryActive,
@@ -43,13 +56,6 @@ export function MobileBottomNav({
       active: activeRoute === 'memory-palace',
       icon: MapPin,
       onClick: () => onSelectRoute('memory-palace'),
-    },
-    {
-      id: 'habits',
-      label: todayKeysDone > 0 ? `Keys ${todayKeysDone}` : '10 Keys',
-      active: activeRoute === 'habits',
-      icon: HeartPulse,
-      onClick: () => onSelectRoute('habits'),
     },
     {
       id: 'all',
